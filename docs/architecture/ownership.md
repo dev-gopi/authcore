@@ -30,9 +30,11 @@ The same project maintainer currently holds Product Owner and Engineering Owner 
 
 - Domain glossary, threat model, trust-boundary register and data-classification draft: created.
 - ADR-0001, ADR-0002 and ADR-0003: accepted by Product Owner and Engineering Owner on 2026-12-23; independent Security Owner review pending.
+- Realm/client identifier uniqueness: approved by Product and Engineering on 2026-12-23.
+- Tenant lifecycle and deletion semantics: approved by Product and Engineering on 2026-12-23.
 - Product Owner and Engineering Owner: assigned to the project maintainer.
 - Independent Security Owner: not yet assigned; review pending.
 - Privacy/Legal Owner and Operations Owner: not yet assigned.
-- Remaining tenant/client namespace and lifecycle details: tracked in the architecture decision register.
+- Cross-realm account linking and external subject identifier policy: deferred to dependent work packages.
 
-**WP-A0 is not formally closed.** Product and Engineering approvals are recorded. Closure still requires internally consistent architecture documents, resolution of the decisions that gate tenant schema design, and independent Security Owner review or a formally documented pre-implementation review exception approved by an authorized reviewer. WP-A2 tenant database implementation must not begin before that gate is satisfied.
+**WP-A0 is not formally closed.** Product and Engineering approvals are recorded. Closure still requires independent Security Owner review and completion of the remaining governance gates. WP-A2 tenant database implementation must not begin before that gate is satisfied.

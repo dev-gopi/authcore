@@ -13,13 +13,13 @@ This register records approved architecture boundaries and identifies decisions 
 | ADR-0001 | Domain boundaries | Deployment > Realm > Tenant > Organization/Principal. Deployment, Realm and Tenant are distinct. Tenant context is trusted only when derived server-side. | Product and Engineering approved; Security review pending. | Use consistently in all future domain and data models. |
 | ADR-0002 | Canonical issuer | Each Realm has a configured canonical HTTPS issuer. Never derive it from arbitrary Host or X-Forwarded-Host. Unknown hosts are rejected. The initial self-hosted profile uses an operator-configured issuer endpoint; additional realm/host routing must be explicit. | Product and Engineering approved; Security review pending. | Issuer and host-routing behavior must be tested before OAuth/OIDC release. |
 | ADR-0003 | Tenant database isolation | RLS inventory for all tenant-owned tables, FORCE RLS where appropriate, transaction-local server-derived tenant context, separate least-privilege runtime and migration roles, tenant-scoped constraints, and runtime-role isolation tests. | Product and Engineering approved; Security review pending. | WP-A2 implementation remains blocked pending independent review and prerequisite decisions. |
+| DEC-005 | Tenant lifecycle and deletion semantics | States are provisioning, active, suspended, deletion_pending and deleted. Suspension blocks access; deletion revokes tenant-scoped sessions, credentials and grants; audit retention is independent; tenant IDs are never reused. | Product and Engineering approved 2026-12-23; Security review pending. | WP-A2 tenant lifecycle schema and services. |
+| DEC-004 | Realm/client identifier namespace and uniqueness | `client_id` is unique within a Realm; enforce `UNIQUE (realm_id, client_id)`. Internal client identifiers are immutable; redirect allowlists are per client. | Product and Engineering approved 2026-12-23; Security review pending. | Client schema implementation. |
 
 ## Decisions required before dependent implementation
 
 | ID | Decision | Current position | Required before |
 |---|---|---|---|
-| DEC-004 | Realm/client identifier namespace and uniqueness | Open; do not assume global or realm-local uniqueness without an explicit constraint decision. | Client schema finalization. |
-| DEC-005 | Tenant lifecycle and deletion semantics | Open; define lifecycle states, suspension, deletion/anonymization, restoration and membership effects. | WP-A2 schema and lifecycle services. |
 | DEC-006 | Cross-realm account linking | Open; define proof of control, trusted administrative linking, unlinking and audit semantics. | Federation/account-linking implementation. |
 | DEC-007 | External subject identifier policy | Open; define stable public or pairwise subject behavior and privacy consequences. | WP-A4 OIDC behavior. |
 | DEC-008 | Access-token format by client/resource | Specification recommends selecting JWT or opaque tokens by client and resource requirements; no blanket format is approved here. | WP-A4 protocol profile. |
@@ -43,10 +43,13 @@ This register records approved architecture boundaries and identifies decisions 
 
 ## WP-A0 current exit status
 
-- Product and Engineering approval of the three baseline ADRs: recorded.
+- Product and Engineering approval of ADR-0001, ADR-0002 and ADR-0003: recorded on 2026-12-23.
+- Realm/client identifier uniqueness: approved by Product and Engineering on 2026-12-23.
+- Tenant lifecycle and deletion semantics: approved by Product and Engineering on 2026-12-23.
 - Domain and issuer baseline: accepted at Product/Engineering level.
-- Tenant database isolation baseline: accepted at Product/Engineering level; not implemented.
+- Tenant database isolation baseline: accepted at Product/Engineering level; implementation not yet started.
 - Independent Security Owner appointment and review: pending.
-- Tenant/client namespace and lifecycle prerequisites: pending.
-- WP-A0: **open**.
+- Privacy/Legal Owner and Operations Owner: not yet assigned.
+- Cross-realm account linking and external subject identifier policy: deferred to dependent work packages.
+- WP-A0: **open pending independent Security Owner review and remaining governance gates**.
 - WP-A2: **blocked pending WP-A0 exit**.

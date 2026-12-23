@@ -95,8 +95,9 @@ This document records threats and required controls. It does not claim that cont
 - Product Owner: Project maintainer; assigned.
 - Engineering Owner: Project maintainer; assigned.
 - Product and Engineering Owners approved ADR-0001, ADR-0002 and ADR-0003 on 2026-12-23, subject to independent Security Owner review.
+- Realm/client identifier uniqueness and tenant lifecycle defaults were approved by Product and Engineering on 2026-12-23.
 - Independent Security Owner: Not yet assigned; review is required for WP-A0 exit.
 - Operations Owner: Not yet assigned; required before production operational sign-off.
-- Privacy/Legal Owner: Not yet assigned; required before production privacy, retention and device-signal approval.
+- Privacy/Legal Owner: Not yet assigned; required before production retention and device-signal approval.
 
-This threat model is an engineering risk baseline, not evidence that every listed control has been implemented or independently validated. WP-A0 remains open until independent security review is completed and the remaining prerequisite decisions are recorded.
+This threat model is an engineering risk baseline, not evidence that every listed control has been implemented or independently validated. WP-A0 remains open until independent security review and remaining governance gates are completed.

@@ -25,11 +25,12 @@ Application-only tenant filters are vulnerable to omission, unsafe joins and fut
 - Migration tests verify ownership, role attributes, grants, RLS enablement and cross-tenant denial.
 - Background jobs establish trusted tenant context explicitly.
 
+
 ## Approval record
 
 - Product Owner: Approved by the project maintainer on 2026-12-23.
 - Engineering Owner: Approved by the project maintainer on 2026-12-23.
 - Independent Security Owner: Pending appointment and independent review.
-- Approval scope: Product and engineering acceptance of the architecture decision.
+- Approval scope: Product and Engineering acceptance of the architecture decision.
 - Security limitation: This approval is not an independent security review or production security sign-off.
 - Implementation gate: WP-A2 implementation remains blocked until the required independent review and prerequisite decisions are recorded.

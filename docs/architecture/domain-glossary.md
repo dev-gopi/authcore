@@ -53,15 +53,37 @@ A deployment may contain one or more realms. A realm may contain multiple tenant
 - Prefer typed principal references and real foreign keys over unvalidated polymorphic IDs.
 - Do not use email as a universal user primary key.
 
-## Decisions still required before downstream implementation
+## Application client identifier scope
 
-The Deployment, Realm, Tenant, Organization and Principal boundaries above are accepted by the Product Owner and Engineering Owner. Independent Security Owner review remains pending.
+An application client belongs to a Realm.
 
-The following details are deliberately not silently inferred from the domain hierarchy:
+- `client_id` is unique within its Realm.
+- Enforce `UNIQUE (realm_id, client_id)` in the database.
+- Internal application client identifiers are immutable.
+- Redirect URI and post-logout redirect URI allowlists are maintained per client and use exact matching.
 
-1. Realm/client identifier uniqueness and exact database namespace constraints. Resolve before the relevant client schema is finalized.
-2. Tenant lifecycle states, suspension, deletion, retention and restoration semantics. Resolve before tenant lifecycle schema and services are implemented in WP-A2.
-3. Cross-realm identity linking, proof requirements and audit semantics. Resolve before federation and account-linking implementation.
-4. External protocol subject identifier stability and pairwise/public subject policy. Resolve before finalizing the relevant OIDC behavior in WP-A4.
+This is the accepted Product and Engineering baseline. Independent Security Owner review remains pending.
 
-These deferred decisions do not change the accepted distinction between Deployment, Realm and Tenant. They must be recorded before the implementation that depends on them.
+## Tenant lifecycle
+
+The canonical tenant lifecycle states are:
+
+`provisioning`, `active`, `suspended`, `deletion_pending`, `deleted`
+
+The following invariants apply:
+
+- Suspension immediately blocks tenant-scoped access.
+- A suspended tenant may be reactivated only through an authorized and audited operation.
+- Deletion begins through `deletion_pending` and follows controlled retention and anonymization.
+- Tenant-scoped sessions, credentials and grants are revoked during deletion.
+- Audit evidence follows its own retention policy and is not automatically cascade-deleted.
+- Deleted tenant identifiers are never reused.
+
+## Decisions still required before dependent implementation
+
+The following decisions remain open and must be recorded before dependent functionality is implemented:
+
+1. Cross-realm account linking, proof of control, trusted administrative linking, unlinking and audit semantics. Resolve before federation and account-linking implementation.
+2. External protocol subject identifier stability and public versus pairwise subject policy. Resolve before finalizing OIDC behavior in WP-A4.
+
+The approved client identifier and tenant lifecycle decisions must not be silently changed by later schema or API implementation. Any material change requires an explicit ADR amendment.

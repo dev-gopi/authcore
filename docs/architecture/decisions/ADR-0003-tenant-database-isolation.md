@@ -1,13 +1,13 @@
 # ADR-0003: Database-Enforced Tenant Isolation
 
-- **Status:** Proposed; implementation belongs to WP-A2
+- **Status:** Accepted by Product Owner and Engineering Owner; independent Security Owner review pending; implementation belongs to WP-A2
 - **Date:** 2026-12-23
 
 ## Context
 
 Application-only tenant filters are vulnerable to omission, unsafe joins and future code paths that forget an ownership predicate. Tenant isolation must be enforced at repository and database layers.
 
-## Decision proposed
+## Decision
 
 1. Every tenant-owned table is included in an explicit RLS inventory.
 2. RLS is enabled and `FORCE ROW LEVEL SECURITY` is applied to every tenant-owned table.
@@ -25,8 +25,11 @@ Application-only tenant filters are vulnerable to omission, unsafe joins and fut
 - Migration tests verify ownership, role attributes, grants, RLS enablement and cross-tenant denial.
 - Background jobs establish trusted tenant context explicitly.
 
-## Approval
+## Approval record
 
-- Product owner: Pending
-- Engineering owner: Pending
-- Security owner: Pending
+- Product Owner: Approved by the project maintainer on 2026-12-23.
+- Engineering Owner: Approved by the project maintainer on 2026-12-23.
+- Independent Security Owner: Pending appointment and independent review.
+- Approval scope: Product and engineering acceptance of the architecture decision.
+- Security limitation: This approval is not an independent security review or production security sign-off.
+- Implementation gate: WP-A2 implementation remains blocked until the required independent review and prerequisite decisions are recorded.

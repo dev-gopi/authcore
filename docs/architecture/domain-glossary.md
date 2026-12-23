@@ -1,6 +1,6 @@
 # AuthCore Domain Glossary
 
-**Status:** Draft for WP-A0 review
+**Status:** Product and Engineering baseline accepted; independent Security Owner review pending
 **Specification:** AuthCore Engineering Specification, revision 3.0 FINAL
 
 This is the canonical vocabulary for Go domain packages, database schemas, API contracts, authorization, audit and operator documentation. It defines intended semantics; it does not claim that the features are implemented.
@@ -53,8 +53,15 @@ A deployment may contain one or more realms. A realm may contain multiple tenant
 - Prefer typed principal references and real foreign keys over unvalidated polymorphic IDs.
 - Do not use email as a universal user primary key.
 
-## Items requiring approval
+## Decisions still required before downstream implementation
 
-- Realm/client ID uniqueness and namespace rule.
-- Tenant lifecycle and cross-realm account-linking semantics.
-- Named security owner for approval of threat-model and trust-boundary changes.
+The Deployment, Realm, Tenant, Organization and Principal boundaries above are accepted by the Product Owner and Engineering Owner. Independent Security Owner review remains pending.
+
+The following details are deliberately not silently inferred from the domain hierarchy:
+
+1. Realm/client identifier uniqueness and exact database namespace constraints. Resolve before the relevant client schema is finalized.
+2. Tenant lifecycle states, suspension, deletion, retention and restoration semantics. Resolve before tenant lifecycle schema and services are implemented in WP-A2.
+3. Cross-realm identity linking, proof requirements and audit semantics. Resolve before federation and account-linking implementation.
+4. External protocol subject identifier stability and pairwise/public subject policy. Resolve before finalizing the relevant OIDC behavior in WP-A4.
+
+These deferred decisions do not change the accepted distinction between Deployment, Realm and Tenant. They must be recorded before the implementation that depends on them.

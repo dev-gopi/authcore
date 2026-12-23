@@ -1,6 +1,6 @@
 # AuthCore Security Threat Model
 
-**Status:** Draft; security-owner review required
+**Status:** Product and Engineering baseline accepted; independent Security Owner review pending
 **Specification:** AuthCore Engineering Specification, revision 3.0 FINAL
 **Review:** Before each security-sensitive capability and before release
 
@@ -92,9 +92,11 @@ This document records threats and required controls. It does not claim that cont
 
 ## 9. Ownership and approval
 
-- Engineering owner: not yet recorded in the repository.
-- Security owner: not yet named; required for WP-A0 exit.
-- Operations owner: to be assigned before production operations are claimed.
-- Privacy/legal owner: to be assigned before production retention and device-signal policies are finalized.
+- Product Owner: Project maintainer; assigned.
+- Engineering Owner: Project maintainer; assigned.
+- Product and Engineering Owners approved ADR-0001, ADR-0002 and ADR-0003 on 2026-12-23, subject to independent Security Owner review.
+- Independent Security Owner: Not yet assigned; review is required for WP-A0 exit.
+- Operations Owner: Not yet assigned; required before production operational sign-off.
+- Privacy/Legal Owner: Not yet assigned; required before production privacy, retention and device-signal approval.
 
-WP-A0 remains open until a named security owner reviews this model, the domain glossary and related ADRs. Unresolved decisions remain explicit; they are not silently assumed.
+This threat model is an engineering risk baseline, not evidence that every listed control has been implemented or independently validated. WP-A0 remains open until independent security review is completed and the remaining prerequisite decisions are recorded.

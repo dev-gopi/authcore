@@ -1,6 +1,6 @@
 # AuthCore Trust-Boundary Register
 
-**Status:** Draft for WP-A0 review
+**Status:** Product and Engineering baseline accepted; independent Security Owner review pending
 **Specification:** AuthCore Engineering Specification, revision 3.0 FINAL
 
 Every boundary must define authentication, authorization, transport protection, input validation, rate limits, timeouts, error handling, audit and data classification before the connected feature is released.

@@ -1,6 +1,6 @@
 # AuthCore Governance and Review Ownership
 
-**Status:** Owner assignments recorded; independent security review pending
+**Status:** Product and Engineering architecture decisions approved; independent security review pending
 **Date:** 2026-12-23
 **Applies to:** AuthCore architecture, implementation and release decisions
 
@@ -20,6 +20,7 @@ The same project maintainer currently holds Product Owner and Engineering Owner 
 
 1. Owner assignment does not itself approve an ADR, security control, risk acceptance or release.
 2. Product and engineering decisions must be recorded in the relevant ADR or decision log with an explicit approval date and rationale.
+   Recorded approval: On 2026-12-23, the project maintainer approved ADR-0001, ADR-0002 and ADR-0003 as Product Owner and Engineering Owner, subject to independent Security Owner review.
 3. Security-sensitive decisions remain proposed until reviewed by an independent Security Owner. This includes the threat model, trust boundaries, tenant isolation, authentication, OAuth/OIDC, cryptography, Vault seal/key lifecycle and recovery.
 4. The project maintainer must not mark independent security review as complete while the Security Owner role is unassigned.
 5. Privacy/legal and operations approvals remain pending until the corresponding owners and evidence are available.
@@ -28,9 +29,10 @@ The same project maintainer currently holds Product Owner and Engineering Owner 
 ## WP-A0 status
 
 - Domain glossary, threat model, trust-boundary register and data-classification draft: created.
-- ADR-0001, ADR-0002 and ADR-0003: proposed; owner assignment recorded, individual approvals still to be documented.
+- ADR-0001, ADR-0002 and ADR-0003: accepted by Product Owner and Engineering Owner on 2026-12-23; independent Security Owner review pending.
 - Product Owner and Engineering Owner: assigned to the project maintainer.
-- Independent Security Owner review: pending.
-- Privacy/legal and operations ownership: pending.
+- Independent Security Owner: not yet assigned; review pending.
+- Privacy/Legal Owner and Operations Owner: not yet assigned.
+- Remaining tenant/client namespace and lifecycle details: tracked in the architecture decision register.
 
-**WP-A0 is not formally closed.** It may close after the domain and issuer decisions are explicitly approved, the trust/domain documents are internally consistent, and the independent Security Owner review is completed or a documented pre-implementation review exception is approved. WP-A2 must not begin database implementation until its domain, issuer and tenant-isolation decisions are resolved.
+**WP-A0 is not formally closed.** Product and Engineering approvals are recorded. Closure still requires internally consistent architecture documents, resolution of the decisions that gate tenant schema design, and independent Security Owner review or a formally documented pre-implementation review exception approved by an authorized reviewer. WP-A2 tenant database implementation must not begin before that gate is satisfied.

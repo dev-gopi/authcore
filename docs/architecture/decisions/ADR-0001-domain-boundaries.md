@@ -1,13 +1,13 @@
 # ADR-0001: Separate Deployment, Realm and Tenant Boundaries
 
-- **Status:** Proposed; product and security-owner approval required
+- **Status:** Accepted by Product Owner and Engineering Owner; independent Security Owner review pending
 - **Date:** 2026-12-23
 
 ## Context
 
 Installation-wide operational/cryptographic state, identity/protocol namespaces and customer data isolation are different security concerns. Treating Realm and Tenant as synonyms creates ambiguity in issuer identity, client namespace, authorization and data ownership.
 
-## Decision proposed
+## Decision
 
 1. A Deployment represents one installed AuthCore control plane/data plane and operational key domain.
 2. A Deployment may contain one or more Realms.
@@ -30,8 +30,11 @@ Installation-wide operational/cryptographic state, identity/protocol namespaces 
 - Using an email address as a global user primary key.
 - Inferring tenant membership from request payloads or headers.
 
-## Approval
+## Approval record
 
-- Product owner: Pending
-- Engineering owner: Pending
-- Security owner: Pending
+- Product Owner: Approved by the project maintainer on 2026-12-23.
+- Engineering Owner: Approved by the project maintainer on 2026-12-23.
+- Independent Security Owner: Pending appointment and independent review.
+- Approval scope: Product and engineering acceptance of the architecture decision.
+- Security limitation: This approval is not an independent security review or production security sign-off.
+- Implementation gate: WP-A2 implementation remains blocked until the required independent review and prerequisite decisions are recorded.

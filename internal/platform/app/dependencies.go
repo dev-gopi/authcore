@@ -6,9 +6,9 @@ import (
 	"log/slog"
 	"time"
 
-	"example.com/authcore/internal/platform/cache"
-	"example.com/authcore/internal/platform/config"
-	"example.com/authcore/internal/platform/ratelimit"
+	"github.com/dev-gopi/authcore/internal/platform/cache"
+	"github.com/dev-gopi/authcore/internal/platform/config"
+	"github.com/dev-gopi/authcore/internal/platform/ratelimit"
 )
 
 // Dependencies contains the infrastructure required by the application.

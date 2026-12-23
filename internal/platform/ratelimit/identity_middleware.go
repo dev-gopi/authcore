@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"strings"
 
-	"example.com/authcore/internal/platform/httpserver"
+	"github.com/dev-gopi/authcore/internal/platform/httpserver"
 )
 
 // JSONIdentifierMiddleware extracts a top-level JSON string field for

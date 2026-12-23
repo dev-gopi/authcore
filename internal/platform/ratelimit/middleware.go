@@ -9,8 +9,8 @@ import (
 	"strconv"
 	"time"
 
-	"example.com/authcore/internal/platform/cache"
-	"example.com/authcore/internal/platform/httpserver"
+	"github.com/dev-gopi/authcore/internal/platform/cache"
+	"github.com/dev-gopi/authcore/internal/platform/httpserver"
 )
 
 type Store interface {

@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"example.com/authcore/internal/platform/httpserver"
+	"github.com/dev-gopi/authcore/internal/platform/httpserver"
 )
 
 func newTestHealthController(t *testing.T, postgres, redis DependencyCheck, timeout time.Duration) HealthController {

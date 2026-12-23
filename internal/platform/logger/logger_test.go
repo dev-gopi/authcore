@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"example.com/authcore/internal/platform/config"
+	"github.com/dev-gopi/authcore/internal/platform/config"
 )
 
 func TestNewJSONLogger(t *testing.T) {

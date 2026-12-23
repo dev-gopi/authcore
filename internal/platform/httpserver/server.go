@@ -11,7 +11,7 @@ import (
 	"sync"
 	"time"
 
-	"example.com/authcore/internal/platform/config"
+	"github.com/dev-gopi/authcore/internal/platform/config"
 )
 
 type Server struct {

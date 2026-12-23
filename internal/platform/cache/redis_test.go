@@ -18,7 +18,7 @@ import (
 
 	redisclient "github.com/redis/go-redis/v9"
 
-	"example.com/authcore/internal/platform/config"
+	"github.com/dev-gopi/authcore/internal/platform/config"
 )
 
 func validRedisConfig() config.RedisConfig {

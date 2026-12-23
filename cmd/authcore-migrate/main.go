@@ -13,9 +13,9 @@ import (
 	"text/tabwriter"
 	"time"
 
-	"example.com/authcore/internal/platform/config"
-	"example.com/authcore/internal/platform/database"
-	"example.com/authcore/migrations"
+	"github.com/dev-gopi/authcore/internal/platform/config"
+	"github.com/dev-gopi/authcore/internal/platform/database"
+	"github.com/dev-gopi/authcore/migrations"
 )
 
 const migrationApplicationName = "authcore-migrate"

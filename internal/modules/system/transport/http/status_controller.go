@@ -3,7 +3,7 @@ package httptransport
 import (
 	"net/http"
 
-	"example.com/authcore/internal/platform/httpserver"
+	"github.com/dev-gopi/authcore/internal/platform/httpserver"
 )
 
 type StatusController struct{}

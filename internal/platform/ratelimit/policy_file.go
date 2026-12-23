@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"example.com/authcore/internal/platform/cache"
+	"github.com/dev-gopi/authcore/internal/platform/cache"
 )
 
 type policyFile struct {

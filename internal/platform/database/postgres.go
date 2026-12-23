@@ -14,7 +14,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/stdlib"
 
-	"example.com/authcore/internal/platform/config"
+	"github.com/dev-gopi/authcore/internal/platform/config"
 )
 
 // Postgres owns the PostgreSQL connection pool.

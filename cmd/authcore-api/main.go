@@ -9,11 +9,11 @@ import (
 	"os/signal"
 	"syscall"
 
-	"example.com/authcore/internal/platform/app"
-	"example.com/authcore/internal/platform/cache"
-	"example.com/authcore/internal/platform/config"
-	"example.com/authcore/internal/platform/database"
-	authlogger "example.com/authcore/internal/platform/logger"
+	"github.com/dev-gopi/authcore/internal/platform/app"
+	"github.com/dev-gopi/authcore/internal/platform/cache"
+	"github.com/dev-gopi/authcore/internal/platform/config"
+	"github.com/dev-gopi/authcore/internal/platform/database"
+	authlogger "github.com/dev-gopi/authcore/internal/platform/logger"
 )
 
 func main() {

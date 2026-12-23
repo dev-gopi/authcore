@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"time"
 
-	systemhttp "example.com/authcore/internal/modules/system/transport/http"
-	"example.com/authcore/internal/platform/httpserver"
+	systemhttp "github.com/dev-gopi/authcore/internal/modules/system/transport/http"
+	"github.com/dev-gopi/authcore/internal/platform/httpserver"
 )
 
 type Application struct {

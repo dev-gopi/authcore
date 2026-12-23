@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"example.com/authcore/internal/platform/config"
+	"github.com/dev-gopi/authcore/internal/platform/config"
 )
 
 func TestRedisConnectionIntegration(t *testing.T) {

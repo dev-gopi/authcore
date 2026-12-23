@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"example.com/authcore/internal/platform/cache"
-	"example.com/authcore/internal/platform/config"
+	"github.com/dev-gopi/authcore/internal/platform/cache"
+	"github.com/dev-gopi/authcore/internal/platform/config"
 
 	_ "github.com/jackc/pgx/v5/stdlib"
 	redisclient "github.com/redis/go-redis/v9"

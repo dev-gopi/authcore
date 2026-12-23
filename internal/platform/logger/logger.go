@@ -5,7 +5,7 @@ import (
 	"io"
 	"log/slog"
 
-	"example.com/authcore/internal/platform/config"
+	"github.com/dev-gopi/authcore/internal/platform/config"
 )
 
 func New(cfg config.LoggingConfig, output io.Writer) (*slog.Logger, error) {

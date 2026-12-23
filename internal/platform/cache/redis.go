@@ -16,7 +16,7 @@ import (
 
 	redisclient "github.com/redis/go-redis/v9"
 
-	"example.com/authcore/internal/platform/config"
+	"github.com/dev-gopi/authcore/internal/platform/config"
 )
 
 // Redis owns a standalone Redis client and its connection pool.

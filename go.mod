@@ -1,6 +1,7 @@
-module example.com/authcore
+module github.com/dev-gopi/authcore
 
 go 1.27.5
+
 require (
 	github.com/jackc/pgx/v5 v5.13.0
 	github.com/redis/go-redis/v9 v9.24.1

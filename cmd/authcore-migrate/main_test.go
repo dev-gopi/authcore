@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"example.com/authcore/migrations"
+	"github.com/dev-gopi/authcore/migrations"
 )
 
 func TestRunHelp(t *testing.T) {

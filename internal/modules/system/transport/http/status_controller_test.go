@@ -6,7 +6,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"example.com/authcore/internal/platform/httpserver"
+	"github.com/dev-gopi/authcore/internal/platform/httpserver"
 )
 
 func TestStatusControllerRegistersRootRoute(t *testing.T) {

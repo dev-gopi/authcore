@@ -1,0 +1,16 @@
+{
+  "name": "authcore-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=26.15.0 <27",
+    "pnpm": "12.30.1"
+  },
+  "scripts": {
+    "web:dev": "pnpm --filter @authcore/admin-console dev",
+    "web:typecheck": "pnpm --filter @authcore/admin-console typecheck",
+    "web:build": "pnpm --filter @authcore/admin-console build",
+    "web:verify": "pnpm --filter @authcore/admin-console typecheck && pnpm --filter @authcore/admin-console build"
+  }
+}

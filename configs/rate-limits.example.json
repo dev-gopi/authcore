@@ -1,0 +1,108 @@
+{
+  "policies": [
+    {
+      "name": "login",
+      "failure_mode": "closed",
+      "dimensions": [
+        {"dimension": "ip", "requests": 20, "window": "1m", "burst": 10, "required": true, "max_progressive_delay": "30s"},
+        {"dimension": "identity", "requests": 10, "window": "1m", "burst": 5, "required": false, "max_progressive_delay": "1m"},
+        {"dimension": "global", "requests": 1200, "window": "1m", "burst": 300, "required": true}
+      ]
+    },
+    {
+      "name": "registration",
+      "failure_mode": "closed",
+      "dimensions": [
+        {"dimension": "ip", "requests": 5, "window": "1h", "burst": 3, "required": true, "max_progressive_delay": "1m"},
+        {"dimension": "global", "requests": 300, "window": "1h", "burst": 100, "required": true}
+      ]
+    },
+    {
+      "name": "otp-send",
+      "failure_mode": "closed",
+      "dimensions": [
+        {"dimension": "ip", "requests": 5, "window": "1h", "burst": 2, "required": true, "max_progressive_delay": "1m"},
+        {"dimension": "identity", "requests": 3, "window": "1h", "burst": 2, "required": false, "max_progressive_delay": "2m"},
+        {"dimension": "global", "requests": 600, "window": "1h", "burst": 100, "required": true}
+      ]
+    },
+    {
+      "name": "otp-verify",
+      "failure_mode": "closed",
+      "dimensions": [
+        {"dimension": "ip", "requests": 10, "window": "1m", "burst": 5, "required": true, "max_progressive_delay": "30s"},
+        {"dimension": "identity", "requests": 5, "window": "1m", "burst": 3, "required": false, "max_progressive_delay": "1m"}
+      ]
+    },
+    {
+      "name": "password-recovery",
+      "failure_mode": "closed",
+      "dimensions": [
+        {"dimension": "ip", "requests": 5, "window": "1h", "burst": 3, "required": true, "max_progressive_delay": "1m"},
+        {"dimension": "identity", "requests": 3, "window": "1h", "burst": 2, "required": false, "max_progressive_delay": "2m"}
+      ]
+    },
+    {
+      "name": "token-access",
+      "failure_mode": "closed",
+      "dimensions": [
+        {"dimension": "ip", "requests": 120, "window": "1m", "burst": 40, "required": true},
+        {"dimension": "client", "requests": 300, "window": "1m", "burst": 100, "required": false}
+      ]
+    },
+    {
+      "name": "token-refresh",
+      "failure_mode": "closed",
+      "dimensions": [
+        {"dimension": "ip", "requests": 30, "window": "1m", "burst": 10, "required": true, "max_progressive_delay": "30s"},
+        {"dimension": "client", "requests": 60, "window": "1m", "burst": 20, "required": false},
+        {"dimension": "session", "requests": 20, "window": "1m", "burst": 8, "required": false, "max_progressive_delay": "1m"}
+      ]
+    },
+    {
+      "name": "public-api",
+      "failure_mode": "open",
+      "dimensions": [
+        {"dimension": "ip", "requests": 120, "window": "1m", "burst": 60, "required": true},
+        {"dimension": "global", "requests": 10000, "window": "1m", "burst": 2000, "required": true}
+      ]
+    },
+    {
+      "name": "authenticated-api",
+      "failure_mode": "closed",
+      "dimensions": [
+        {"dimension": "ip", "requests": 600, "window": "1m", "burst": 200, "required": false},
+        {"dimension": "identity", "requests": 300, "window": "1m", "burst": 100, "required": true},
+        {"dimension": "tenant", "requests": 3000, "window": "1m", "burst": 1000, "required": true},
+        {"dimension": "device", "requests": 300, "window": "1m", "burst": 100, "required": false},
+        {"dimension": "session", "requests": 300, "window": "1m", "burst": 100, "required": false}
+      ]
+    },
+    {
+      "name": "admin-api",
+      "failure_mode": "closed",
+      "dimensions": [
+        {"dimension": "identity", "requests": 120, "window": "1m", "burst": 40, "required": true},
+        {"dimension": "tenant", "requests": 1000, "window": "1m", "burst": 300, "required": true},
+        {"dimension": "ip", "requests": 300, "window": "1m", "burst": 100, "required": false}
+      ]
+    },
+    {
+      "name": "super-admin-api",
+      "failure_mode": "closed",
+      "dimensions": [
+        {"dimension": "identity", "requests": 120, "window": "1m", "burst": 40, "required": true},
+        {"dimension": "ip", "requests": 300, "window": "1m", "burst": 100, "required": false},
+        {"dimension": "global", "requests": 600, "window": "1m", "burst": 200, "required": true}
+      ]
+    },
+    {
+      "name": "internal-api",
+      "failure_mode": "closed",
+      "dimensions": [
+        {"dimension": "client", "requests": 3000, "window": "1m", "burst": 1000, "required": true},
+        {"dimension": "global", "requests": 100000, "window": "1m", "burst": 20000, "required": true}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+
+services:
+
+  postgres:
+    image: postgres:18.7-alpine
+
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-authcore}
+      POSTGRES_USER: ${POSTGRES_USER:-authcore_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
+      POSTGRES_HOST_AUTH_METHOD: "scram-sha-256"
+
+      AUTHCORE_DB_USER: ${AUTHCORE_DB_USER:-authcore_app}
+      AUTHCORE_DB_PASSWORD: ${AUTHCORE_DB_PASSWORD:?AUTHCORE_DB_PASSWORD is required}
+
+      AUTHCORE_MIGRATOR_USER: ${AUTHCORE_MIGRATOR_USER:-authcore_migrator}
+      AUTHCORE_MIGRATOR_PASSWORD: ${AUTHCORE_MIGRATOR_PASSWORD:?AUTHCORE_MIGRATOR_PASSWORD is required}
+
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-15432}:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+      - ./postgres/init/10-provision-database-roles.sh:/docker-entrypoint-initdb.d/10-provision-database-roles.sh:ro
+      - ./postgres/init/20-harden-local-auth.sh:/docker-entrypoint-initdb.d/20-harden-local-auth.sh:ro
+
+    networks:
+      - authcore_network
+
+    shm_size: 256mb
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"'
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+    stop_grace_period: 60s
+
+
+  redis:
+    image: redis:8.12.2-alpine
+
+    restart: unless-stopped
+
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD is required}
+
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        exec redis-server \
+          --appendonly yes \
+          --requirepass "$$REDIS_PASSWORD" \
+          --protected-mode yes
+
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-16379}:6379"
+
+    volumes:
+      - redis_data:/data
+
+    networks:
+      - authcore_network
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'redis-cli --no-auth-warning -a "$$REDIS_PASSWORD" ping | grep -q PONG'
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+    stop_grace_period: 30s
+
+
+networks:
+  authcore_network:
+    name: authcore_network
+    driver: bridge
+
+
+volumes:
+  postgres_data:
+    name: authcore_postgres_data
+
+  redis_data:
+    name: authcore_redis_data

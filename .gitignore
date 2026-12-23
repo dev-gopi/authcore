@@ -1,0 +1,33 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Go build artifacts
+/bin/
+/dist/
+*.test
+coverage.out
+coverage.html
+
+# Logs
+*.log
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+
+# JavaScript workspace
+/node_modules/
+**/node_modules/
+.pnpm-store/
+*.tsbuildinfo
+
+# Generated software supply-chain artifacts
+/artifacts/
+
+# Generated build output in all workspaces
+**/dist/
